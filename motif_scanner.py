@@ -27,37 +27,52 @@ import matplotlib.pyplot as plt
 from Bio import SeqIO
 from Bio.Seq import Seq
 
+def match_length(match):
+    s,e = match
+    length = e - s
+    return length
 
+def get_start(match):
+    s, e = match
+    return s
 
 def indexed_match(motif, sequence): # Function to find motifs & locations
     '''Returns list of (start, end) coordinates, greedy algorithm '''
     #print("index motif:", motif)
     matchlist = [] # Initialise empty list
-    for m in re.finditer(motif, sequence): # For each match of a given motif in the sequence,
-        matchlist.append((m.start(), m.end())) # Append the start and end coordinates of each found pure run
+    used_positions = set()
+    kept_runs = []
+
+    # for m in re.finditer(motif, sequence): # For each match of a given motif in the sequence,
+    #     matchlist.append((m.start(), m.end())) # Append the start and end coordinates of each found pure run
     
-    # pattern = re.compile("(?:"+motif+")+")
-    # for i in range (0, len(sequence)):
-    #     match = pattern.match(sequence, i)
-    #     if match != None:
-    #         matchlist.append(match.span())
-
-    # matchlist_test = [(0, 3), (2, 11), (5, 11), (8, 11)]
-    # used_positions = []
-    # match_lengths = []
-
-    # for i in matchlist_test:
-    #     s,e = i
-    #     length = e - s
-    #     match_lengths.append((length, i))
-    # # [(3, (0, 3)), (9, (2, 11)), (6, (5, 11)), (3, (8, 11))]
-    
-
-    # max_length = max(match_lengths) # (9, (2, 11))
+    pattern = re.compile("(?:"+motif+")+")
+    for i in range (0, len(sequence)):
+        match = pattern.match(sequence, i)
+        if match != None:
+            matchlist.append(match.span())
 
 
+    matchlist.sort(key=match_length, reverse=True)
 
-    return matchlist
+    for match in matchlist:
+        start, end = match
+        positions = range(start, end)
+        print(positions)
+
+        if used_positions.isdisjoint(positions):
+            used_positions.update(positions)
+            kept_runs.append(match)
+
+    kept_runs.sort(key=get_start)
+
+    print("Kept runs:", kept_runs)
+    print("Used positions:", used_positions)
+
+
+
+
+    return kept_runs
     
 
 def tract_builder(runs, sequence, is_complement, motif): # Builds tracts into a dictionary from list of runs

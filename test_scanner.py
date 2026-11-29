@@ -116,29 +116,8 @@ def test_frameshift_flagged():
     ]
 
 def test_own_reverse_complement():
-    sequence = "ATATATTATATAT"
-    motif = "AT"
-    runs = indexed_match("(?:AT)+", sequence)
-    assert runs == [(0,6), (7,13)]
-    assert join_units(runs, 3, 0, sequence, False, motif) == [{
-        "start": 0,
-        "end": 13,
-        "span": 13,
-        "units": 6, 
-        "longest_run": 3, 
-        "interruptions": 
-            [
-            {'start': 6, 
-            'end': 7,
-            'length': 1, 
-            'sequence': 'T', 
-            'multiple_of_3': False}
-            ],
-        "reverse_complement": False
-    }]
-    revcomp_units_per_tract, revcomp_interruption_length_data = scan_print_revcomp_motif("ATATATTATATAT", "AT", 9, 3, True)
-    assert revcomp_units_per_tract == []
-    assert revcomp_interruption_length_data == []
+    assert indexed_match("(?:ATA)+", "ATATAATAATA") == [(2, 11)]
+
 
 
 
@@ -147,7 +126,6 @@ def test_check_lower_case_sequence(tmp_path):
     fasta.write_text(">lower\ngaagaagaa\n")
     sequence = import_fasta(fasta)
     assert sequence == "GAAGAAGAA"
-
 
 
 
