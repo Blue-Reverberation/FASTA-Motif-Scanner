@@ -1,7 +1,7 @@
 # Motif Repeat Scanner
 
 ## Definitions
-**Motif** - A short sequence which will be scanned for run-on repeats
+**Motif** - A short sequence which will be scanned for run-on repeats  
 **Unit** – A single unit is the *motif* being scanned for (E.g, GAA)  
 **Pure run** – A pure run refers to one or more *units* joined without interruption  
 **max_gap** – The largest number of nucleotides which is accepted for *tract* joining.   
